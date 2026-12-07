@@ -1,1 +1,1 @@
-{"uuid": "exec-1", "name": "Execution 1", "status": "passed", "statusDetails": {"message": ""}}
+{"uuid": "exec-1", "name": "Execution 1", "status": "failed", "statusDetails": {"message": "Likely cause (ConnectionError): The target or the Selenium Grid could not be reached."}}
