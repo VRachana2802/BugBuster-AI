@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+.env
+*.db
+node_modules/
+dist/
+.pytest_cache/
+reports/allure-results/*
+reports/pdf/*
+!reports/allure-results/.gitkeep
+!reports/pdf/.gitkeep
+.DS_Store

@@ -1,0 +1,40 @@
+pipeline {
+  agent any
+  environment {
+    SELENIUM_GRID_URL = 'http://selenium:4444/wd/hub'
+  }
+  stages {
+    stage('Build') {
+      steps {
+        sh 'python -m venv .venv && . .venv/bin/activate && pip install -r backend/requirements.txt'
+        sh 'cd frontend && npm install && npm run build'
+      }
+    }
+    stage('Test') {
+      steps {
+        sh '. .venv/bin/activate && cd backend && pytest -q --alluredir=../reports/allure-results'
+      }
+    }
+    stage('Analyze') {
+      steps {
+        sh '. .venv/bin/activate && pip install ruff && ruff check backend/app'
+      }
+    }
+    stage('Report') {
+      steps {
+        allure includeProperties: false, results: [[path: 'reports/allure-results']]
+      }
+    }
+    stage('Deploy') {
+      when { branch 'main' }
+      steps {
+        sh 'docker compose up -d --build'
+      }
+    }
+  }
+  post {
+    failure {
+      echo 'Pipeline failed - notify Slack/Email here (see SLACK_WEBHOOK_URL).'
+    }
+  }
+}
